@@ -36,7 +36,7 @@ app = Flask(__name__)
 
 TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID")
 TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN")
-TWILIO_PHONE = os.getenv("TWILIO_PHONE")
+TWILIO_PHONE = os.getenv("TWILIO_PHONE_NUMBER")
 
 NGROK_URL = os.getenv("NGROK_URL")
 
@@ -111,7 +111,7 @@ def voice():
         response = VoiceResponse()
 
         response.say(
-            "Hello Princess. I am your AI voice assistant. Please speak after the beep.",
+            "Hello. I am your AI voice assistant. Please speak after the beep.",
             voice="alice"
         )
 
@@ -316,7 +316,7 @@ def process_bot_logic(user_query):
 
     if "hello" in user_query:
 
-        return "Hello Princess. How can I help you today?"
+        return "Hello! How can I help you today?"
 
     elif "your name" in user_query:
 
